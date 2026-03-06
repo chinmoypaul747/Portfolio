@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smiti Nama | Full-Stack Developer Portfolio</title>
+    <style>
+        /* Modern CSS: Dark mode ready, responsive, smooth animations */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header & Nav */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .logo { font-size: 1.8rem; font-weight: bold; color: #764ba2; }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: #667eea; }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .cta {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 0;
+            scroll-margin-top: 80px;
+        }
+        section h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        /* About */
+        .about { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+        }
+        
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .skill-card {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .skill-card:hover { transform: scale(1.05); }
+        .skill-card i { font-size: 3rem; margin-bottom: 1rem; color: #667eea; }
+        
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .project-card:hover { transform: translateY(-10px); }
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .project-info {
+            padding: 1.5rem;
+        }
+        .project-info h3 { color: #764ba2; margin-bottom: 0.5rem; }
+        
+        /* Contact */
+        .contact { text-align: center; }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .contact-item { color: white; }
+        .contact-item a { color: #ff6b6b; text-decoration: none; }
+        
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.2);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+        
+        /* Dark mode toggle */
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Smiti Nama</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Hi, I'm <span style="color: #ff6b6b;">Smiti Nama</span></h1>
+            <p>Passionate Full-Stack Developer crafting modern web experiences</p>
+            <a href="#projects" class="cta">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Hello! I'm a passionate Web Developer & Designer from Sabroom, South Tripura. I specialize in creating stunning portfolio websites, e-commerce platforms, and business sites using the latest technologies. Let's build something amazing together!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+        <div class="container">
+            <h2 style="color: white;">My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div>🔥</div>
+                    <h3>HTML/CSS</h3>
+                    <p>Semantic, responsive designs</p>
+                </div>
+                <div class="skill-card">
+                    <div>⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>ES6+, React, Node.js</p>
+                </div>
+                <div class="skill-card">
+                    <div>🎨</div>
+                    <h3>Web Design</h3>
+                    <p>UI/UX with Figma</p>
+                </div>
+                <div class="skill-card">
+                    <div>📊</div>
+                    <h3>Data Entry</h3>
+                    <p>Accurate & efficient</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/667eea/ffffff?text=Shopping+Site" alt="Online Shopping">
+                    <div class="project-info">
+                        <h3>Online Shopping Website</h3>
+                        <p>Full e-commerce platform with cart, payments & admin dashboard.</p>
+                        <a href="#" style="color: #667eea;">Live Demo</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/764ba2/ffffff?text=Portfolio" alt="Portfolio">
+                    <div class="project-info">
+                        <h3>Portfolio Website</h3>
+                        <p>Modern responsive portfolio built with HTML/CSS/JS.</p>
+                        <a href="#" style="color: #667eea;">View Code</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200/ff6b6b/ffffff?text=Business+Site" alt="Business">
+                    <div class="project-info">
+                        <h3>Business Website</h3>
+                        <p>Professional site for local businesses with booking system.</p>
+                        <a href="#" style="color: #667eea;">Live Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact" style="background: rgba(0,0,0,0.2);">
+        <div class="container">
+            <h2 style="color: white;">Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <a href="mailto:smitinama8@gmail.com">smitinama8@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Phone</h3>
+                    <a href="tel:+918414857120">+91 84148 57120</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📍 Location</h3>
+                    <p>Sabroom, South Tripura, 799156</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Smiti Nama. Built with ❤️ for the web.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                }
+            });
+        });
+        document.querySelectorAll('.skill-card, .project-card').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
